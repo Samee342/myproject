@@ -8,8 +8,8 @@ router.get("/:id", productcontroller.getproductsById);
 
 router.post("/", productcontroller.postproducts);
 
-router.put("/", productcontroller.updateproducts);
+router.put("/:id", productcontroller.updateproducts);
 
-router.delete("/", productcontroller.deleteproducts);
+router.delete("/:id", productcontroller.deleteproducts);
 
 export default router;

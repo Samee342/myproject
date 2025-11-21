@@ -1,23 +1,38 @@
 import fs from "fs";
+import product from "../models/Product.js";
+
 const rawdata = fs.readFileSync("./src/data/product.json", "utf-8");
 const products = JSON.parse(rawdata);
 
-const getproducts = (query) => {
-  const filteredproduct = products.filter(
-    (product) => product.brand == query.brand
-  );
-  return filteredproduct;
+const getproducts = async (query) => {
+  const products = await product.find();
+  return products;
 };
 
-const getproductsById = (id) => {
-  const findproducts = products.find((product) => product._id == id);
-
-  return findproducts;
+const getproductsById = async (id) => {
+  const productone = await product.findById(id);
+  return productone;
 };
-const postproducts = (data) => {
+const postproducts = async (data) => {
   //create product
-  products.push(data);
-  fs.writeFileSync("./src/data/product.json", JSON.stringify(products));
+  const createdproduct = await product.create(data);
+  return createdproduct;
 };
 
-export default { getproducts, getproductsById, postproducts };
+const updateproducts = async (id, data) => {
+  const updatedproduct = await product.findByIdAndUpdate(id, data, {
+    new: true,
+  });
+  return updatedproduct;
+};
+const deleteproducts = async (id) => {
+  await product.findByIdAndDelete(id);
+};
+
+export default {
+  getproducts,
+  getproductsById,
+  postproducts,
+  updateproducts,
+  deleteproducts,
+};

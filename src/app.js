@@ -3,9 +3,13 @@ import bodyParser from "body-parser";
 
 import config from "./config/config.js";
 import productRoutes from "./routes/productRoutes.js";
+import userRoutes from "./routes/userRoutes.js";
 import todoRoute from "./routes/todoRoutes.js";
+import connectDB from "./config/database.js";
 
 const app = express();
+
+connectDB();
 
 app.use(bodyParser.json());
 app.get("/", (req, res) => {
@@ -14,7 +18,9 @@ app.get("/", (req, res) => {
     age: 21,
   });
 });
-app.use("/products", productRoutes);
+app.use("/api/products", productRoutes);
+app.use("/api/users", userRoutes);
+
 app.use("/todo", todoRoute);
 
 app.listen(config.port, () => {

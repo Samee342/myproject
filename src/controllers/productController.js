@@ -1,25 +1,34 @@
 import productServices from "../services/productServices.js";
-const getproducts = (req, res) => {
-  const products = productServices.getproducts(req.query);
+
+const getproducts = async (req, res) => {
+  const products = await productServices.getproducts(req.query);
   res.status(200).json(products);
 };
-const getproductsById = (req, res) => {
+const getproductsById = async (req, res) => {
   const id = req.params.id;
-  const product = productServices.getproductsById(id);
+  const product = await productServices.getproductsById(id);
   res.json(product);
 };
 
-const postproducts = (req, res) => {
-  productServices.postproducts(req.body);
-  res.send("product created successfully");
+const postproducts = async (req, res) => {
+  const data = await productServices.postproducts(req.body);
+  res.json(data);
 };
 
-const updateproducts = (req, res) => {
-  res.send("updated products");
+const updateproducts = async (req, res) => {
+  const id = req.params.id;
+  try {
+    const updateddata = await productServices.updateproducts(id, req.body);
+    res.status(201).json(updateddata);
+  } catch (error) {
+    res.status(400).send(error.message);
+  }
 };
 
-const deleteproducts = (req, res) => {
-  res.send("Delete product products");
+const deleteproducts = async (req, res) => {
+  const id = req.params.id;
+  await productServices.deleteproducts(id);
+  res.send(`product deleted succesfully with id:${id}`);
 };
 export default {
   getproducts,
