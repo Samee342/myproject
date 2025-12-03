@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { ADMIN, MERCHANT, USER } from "../constants/roles.js";
 
 const UserSchema = mongoose.Schema({
   name: {
@@ -24,8 +25,8 @@ const UserSchema = mongoose.Schema({
   },
   roles: {
     type: [String],
-    default: ["USER"],
-    enum: ["USER", "ADMIN", "MERCHANT"],
+    default: [USER],
+    enum: [USER, ADMIN, MERCHANT],
   },
   address: {
     city: {

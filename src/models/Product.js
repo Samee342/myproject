@@ -26,6 +26,11 @@ const productSchema = new mongoose.Schema({
     type: Number,
     default: 1,
   },
+  createdBy: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User",
+    required: [true, "CreatedBy Id is required"],
+  },
 });
 
 const model = mongoose.model("Product", productSchema);

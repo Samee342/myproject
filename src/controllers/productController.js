@@ -18,16 +18,20 @@ const postproducts = async (req, res) => {
 const updateproducts = async (req, res) => {
   const id = req.params.id;
   try {
-    const updateddata = await productServices.updateproducts(id, req.body);
+    const updateddata = await productServices.updateproducts(
+      id,
+      req.body,
+      req.user._id
+    );
     res.status(201).json(updateddata);
   } catch (error) {
-    res.status(400).send(error.message);
+    res.status(error.statusCode || 500).send(error.message);
   }
 };
 
 const deleteproducts = async (req, res) => {
   const id = req.params.id;
-  await productServices.deleteproducts(id);
+  await productServices.deleteproducts(id, req.user._id);
   res.send(`product deleted succesfully with id:${id}`);
 };
 export default {
