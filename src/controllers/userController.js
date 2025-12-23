@@ -22,8 +22,8 @@ const getuserById = async (req, res) => {
 const updateuser = async (req, res) => {
   try {
     const id = req.params.id;
-    const data = await userServices.updateuser(id, req.body, { new: true });
-    res.staus(201).json(data);
+    const data = await userServices.updateuser(id, req.body, req.user);
+    res.status(201).json(data);
   } catch (error) {
     res.status(500).send(error.message);
   }
@@ -35,4 +35,22 @@ const deleteuser = async (req, res) => {
   res.send("user is deleted");
 };
 
-export default { createuser, getuser, getuserById, updateuser, deleteuser };
+const createMerchant = async (req, res) => {
+  try {
+    const userId = req.body.userId;
+    if (!userId) return res.status(400).send("MerchantId is required");
+    const data = await userServices.createMerchant(userId);
+    res.status(201).json(data);
+  } catch (error) {
+    res.status(500).send(error.message);
+  }
+};
+
+export default {
+  createuser,
+  getuser,
+  getuserById,
+  updateuser,
+  deleteuser,
+  createMerchant,
+};

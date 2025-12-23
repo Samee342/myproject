@@ -1,7 +1,30 @@
 import orderService from "../services/orderService.js";
 
-const getorder = (req, res) => {
-  const order = orderService.getorder();
+const getorder = async (req, res) => {
+  try {
+    const data = await orderService.getorder();
+    res.json(data);
+  } catch (error) {
+    res.status(400).send(error.message);
+  }
+};
+
+const getorderById = async (req, res) => {
+  try {
+    const data = await orderService.getorderById(req.params.id);
+    res.json(data);
+  } catch (error) {
+    res.status(400).send(error.message || error);
+  }
+};
+
+const getorderbyuser = async (req, res) => {
+  try {
+    const data = await orderService.getordersbyuser(req.user._id);
+    res.json(data);
+  } catch (error) {
+    res.status(400).send(error.message);
+  }
 };
 
 const createorder = async (req, res) => {
@@ -19,9 +42,58 @@ const createorder = async (req, res) => {
   }
 };
 
+const updateorder = async (req, res) => {
+  try {
+    const data = await orderService.updateorder(req.params.id, req.body);
+    res.json(data);
+  } catch (error) {
+    res.status(400).send(error.message);
+  }
+};
+
 const deleteorder = async (req, res) => {
   await orderService.deleteorder(req.params.id);
   res.status(200).send("order deleted successfully");
 };
 
-export default { getorder, createorder, deleteorder };
+const orderpayment = async (req, res) => {
+  try {
+    const data = await orderService.orderpayment(req.params.id);
+    res.json(data);
+  } catch (error) {
+    res.status(400).send(error.message);
+  }
+};
+
+const confirmOrderPayment = async (req, res) => {
+  try {
+    const data = await orderService.confirmOrderPayment(
+      req.params.id,
+      req.body.status
+    );
+    res.json(data);
+  } catch (error) {
+    res.status(400).send(error.message);
+  }
+};
+
+const getOrdersOfMerchant = async (req, res) => {
+  try {
+    const data = await orderService.getOrdersOfMerchant(req.user._id);
+    res.json(data);
+  } catch (error) {
+    res.status(400).send(error.message);
+  }
+};
+
+export default {
+  getorder,
+  getorderById,
+  getorderbyuser,
+  createorder,
+  deleteorder,
+  updateorder,
+  orderpayment,
+  confirmOrderPayment,
+  getOrdersOfMerchant,
+};

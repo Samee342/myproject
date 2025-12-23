@@ -56,7 +56,11 @@ const orderSchema = new mongoose.Schema({
     default: Date.now(),
     immutable: true,
   },
+  payment: {
+    type: mongoose.Types.ObjectId,
+    ref: "payment",
+  },
 });
 
 const order = mongoose.model("order", orderSchema);
-export default { order };
+export default order;

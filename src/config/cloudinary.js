@@ -1,10 +1,12 @@
-import { v2 as cloudianry } from "cloudinary";
+import { v2 as cloudinary } from "cloudinary";
+import config from "./config.js";
 function connectcloudinary() {
-  cloudianry.config({
-    cloud_name: "dfoxll4hp",
-    api_key: "569735852758454",
-    api_secret: "**********",
+  cloudinary.config({
+    cloud_name: config.cloudinary.cloud_name,
+    api_key: config.cloudinary.api_key,
+    api_secret: config.cloudinary.api_secret,
   });
+  console.log("Cloudinary config:", config.cloudinary);
 }
 
 export default connectcloudinary;

@@ -5,6 +5,7 @@ import roleBasedAuth from "../middlewares/roleBasedAuth.js";
 import { MERCHANT } from "../constants/roles.js";
 
 const router = express.Router();
+
 router.get("/", productcontroller.getproducts);
 
 router.get("/:id", productcontroller.getproductsById);

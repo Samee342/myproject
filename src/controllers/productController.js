@@ -11,8 +11,18 @@ const getproductsById = async (req, res) => {
 };
 
 const postproducts = async (req, res) => {
-  const data = await productServices.postproducts(req.body);
-  res.json(data);
+  try {
+    const data = await productServices.postproducts(
+      req.body,
+      req.files,
+      req.user._id
+    );
+    res.json(data);
+  } catch (error) {
+    res
+      .status(error.statusCode || 500)
+      .json({ message: error.message || "Something went wrong" });
+  }
 };
 
 const updateproducts = async (req, res) => {
@@ -21,18 +31,21 @@ const updateproducts = async (req, res) => {
     const updateddata = await productServices.updateproducts(
       id,
       req.body,
+      req.files,
       req.user._id
     );
     res.status(201).json(updateddata);
   } catch (error) {
-    res.status(error.statusCode || 500).send(error.message);
+    res
+      .status(error.statusCode || 500)
+      .json({ message: error.message || "Something went wrong" });
   }
 };
 
 const deleteproducts = async (req, res) => {
   const id = req.params.id;
   await productServices.deleteproducts(id, req.user._id);
-  res.send(`product deleted succesfully with id:${id}`);
+  res.json({ message: "Product deleted successfully", id });
 };
 export default {
   getproducts,

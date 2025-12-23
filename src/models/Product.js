@@ -17,6 +17,9 @@ const productSchema = new mongoose.Schema({
     required: [true, "product price is required"],
     min: [0, "price must be positive number"],
   },
+  imageurls: {
+    type: [String],
+  },
   createdAt: {
     type: Date,
     default: Date.now(),
@@ -31,6 +34,7 @@ const productSchema = new mongoose.Schema({
     ref: "User",
     required: [true, "CreatedBy Id is required"],
   },
+  description: String,
 });
 
 const model = mongoose.model("Product", productSchema);

@@ -1,12 +1,16 @@
 import config from "../config/config.js";
 import jwt from "jsonwebtoken";
 
-function createjwt(data) {
-  const token = jwt.sign(data, config.JWT_SECRET, {
+function createjwt(user) {
+  const payload = {
+    _id: user._id,
+    email: user.email,
+    roles: user.roles, // IMPORTANT
+  };
+
+  return jwt.sign(payload, config.JWT_SECRET, {
     expiresIn: "1d",
   });
-
-  return token;
 }
 
 async function verifyjwt(authtoken) {
