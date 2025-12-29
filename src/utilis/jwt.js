@@ -13,9 +13,9 @@ function createjwt(user) {
   });
 }
 
-async function verifyjwt(authtoken) {
+async function verifyjwt(authToken) {
   return await new Promise((resolve, reject) => {
-    jwt.verify(authtoken, config.JWT_SECRET, (error, data) => {
+    jwt.verify(authToken, config.JWT_SECRET, (error, data) => {
       if (error) return reject(error);
 
       return resolve(data);

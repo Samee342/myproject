@@ -13,10 +13,10 @@ const login = async (req, res) => {
     const data = await authServices.login(input);
 
     //generating webtoken
-    const authtoken = createjwt(data);
-    res.cookie("authtoken", authtoken, { maxAge: 86400 * 1000 });
+    const authToken = createjwt(data);
+    res.cookie("authToken", authToken, { maxAge: 86400 * 1000 });
 
-    res.status(201).json({ ...data, authtoken });
+    res.status(201).json({ ...data, authToken });
   } catch (error) {
     res.status(400).send(error.message);
   }
@@ -37,10 +37,10 @@ const register = async (req, res) => {
   try {
     const data = await authServices.register(input);
 
-    const authtoken = createjwt(data);
-    res.cookie("authtoken", authtoken, { maxAge: 86400 * 1000 });
+    const authToken = createjwt(data);
+    res.cookie("authToken", authToken, { maxAge: 86400 * 1000 });
 
-    res.status(201).json({ ...data, authtoken });
+    res.status(201).json({ ...data, authToken });
   } catch (error) {
     res.status(400).send(error.message);
   }
