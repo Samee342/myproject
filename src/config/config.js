@@ -14,7 +14,6 @@ const config = {
   khalti: {
     api_key: process.env.KHALTI_API_KEY || "",
     api_url: process.env.KHALTI_API_URL || "",
-    return_url: process.env.KHALTI_RETURN_URL || "",
   },
 
   resendApiKey: process.env.RESEND_API_KEY || "",
@@ -22,6 +21,10 @@ const config = {
   gemini: {
     apiKey: process.env.GEMINI_API_KEY || "",
     apiUrl: process.env.GEMINI_API_URL || "",
+  },
+
+  stripe: {
+    secretKey: process.env.STRIPE_SECRET_KEY || "",
   },
 };
 

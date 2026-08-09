@@ -20,7 +20,7 @@ const getorderById = async (req, res) => {
 
 const getorderbyuser = async (req, res) => {
   try {
-    const data = await orderService.getordersbyuser(req.user._id);
+    const data = await orderService.getordersbyuser(req.query, req.user._id);
     res.json(data);
   } catch (error) {
     res.status(400).send(error.message);
@@ -65,11 +65,23 @@ const orderpayment = async (req, res) => {
   }
 };
 
+const orderPaymentViaStripe = async (req, res) => {
+  try {
+    const data = await orderService.orderPaymentViaStripe(
+      req.params.id,
+      req.user,
+    );
+    res.json(data);
+  } catch (error) {
+    res.status(400).send(error.message);
+  }
+};
+
 const confirmOrderPayment = async (req, res) => {
   try {
     const data = await orderService.confirmOrderPayment(
       req.params.id,
-      req.body.status
+      req.body.status,
     );
     res.json(data);
   } catch (error) {
@@ -86,6 +98,38 @@ const getOrdersOfMerchant = async (req, res) => {
   }
 };
 
+const topSellingProducts = async (req, res) => {
+  try {
+    const data = await orderService.getTopSellingProducts();
+
+    res.status(200).json({
+      success: true,
+      data,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+const getOrderStatusCount = async (req, res) => {
+  try {
+    const data = await orderService.getOrderStatusCount();
+
+    res.status(200).json({
+      success: true,
+      data,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
 export default {
   getorder,
   getorderById,
@@ -94,6 +138,9 @@ export default {
   deleteorder,
   updateorder,
   orderpayment,
+  orderPaymentViaStripe,
   confirmOrderPayment,
   getOrdersOfMerchant,
+  topSellingProducts,
+  getOrderStatusCount,
 };

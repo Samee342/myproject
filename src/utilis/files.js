@@ -22,3 +22,17 @@ const uploadfiles = async (files) => {
 };
 
 export default uploadfiles;
+export const uploadImage = async (file) => {
+  if (!file) return null;
+
+  const result = await new Promise((resolve, reject) => {
+    cloudinary.uploader
+      .upload_stream({ folder: "profile-images" }, (error, data) => {
+        if (error) return reject(error);
+        resolve(data);
+      })
+      .end(file.buffer);
+  });
+
+  return result.secure_url;
+};

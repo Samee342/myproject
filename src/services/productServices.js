@@ -91,17 +91,21 @@ const deleteproducts = async (id, userId) => {
     };
   }
 
-  if (product.createdBy != userId) {
-    throw {
-      statusCode: 403,
-      message: "Access denied",
-    };
-  }
+  // if (product.createdBy != userId) {
+  //   throw {
+  //     statusCode: 403,
+  //     message: "Access denied",
+  //   };
+  // }
   await product.findByIdAndDelete(id);
+};
+const getCount = async () => {
+  return await product.countDocuments();
 };
 
 export default {
   getproducts,
+  getCount,
   getproductsById,
   postproducts,
   updateproducts,

@@ -7,6 +7,7 @@ import { MERCHANT } from "../constants/roles.js";
 const router = express.Router();
 
 router.get("/", productcontroller.getproducts);
+router.get("/count", productcontroller.getCount);
 
 router.get("/:id", productcontroller.getproductsById);
 
@@ -16,14 +17,9 @@ router.put(
   "/:id",
   auth,
   roleBasedAuth(MERCHANT),
-  productcontroller.updateproducts
+  productcontroller.updateproducts,
 );
 
-router.delete(
-  "/:id",
-  auth,
-  roleBasedAuth(MERCHANT),
-  productcontroller.deleteproducts
-);
+router.delete("/:id", auth, productcontroller.deleteproducts);
 
 export default router;

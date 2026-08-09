@@ -3,7 +3,10 @@ import crypto from "crypto";
 import payment from "../utilis/payment.js";
 import payments from "../models/Payment.js";
 import { stat } from "fs";
-import { ORDER_STATUS_CONFIRMED } from "../constants/orderStatus.js";
+import {
+  ORDER_STATUS_CONFIRMED,
+  ORDER_STATUS_PENDING,
+} from "../constants/orderStatus.js";
 import {
   PAYMENT_STATUS_COMPLETED,
   PAYMENT_STATUS_FAILED,
@@ -27,9 +30,13 @@ const getorderById = async (id) => {
   return oneorder;
 };
 
-const getordersbyuser = async (userId) => {
+const getordersbyuser = async (query, userId) => {
   return await order
-    .find({ user: userId })
+    .find({
+      status: query?.status || ORDER_STATUS_PENDING,
+      user: userId,
+    })
+    .sort({ createdAt: -1 })
     .populate("payment")
     .populate("orderItems.product")
     .populate("user", ["name", "email", "phone", "address"]);
@@ -45,7 +52,7 @@ const updateorder = async (id, data) => {
   return await order.findByIdAndUpdate(
     id,
     { status: data.status },
-    { new: true }
+    { new: true },
   );
 };
 
@@ -69,8 +76,30 @@ const orderpayment = async (id) => {
 
   return payment.payviakhalti({
     amount: currentorder.totalPrice,
-    purchaseOrderId: currentorder.id,
+    purchaseOrderId: currentorder._id,
     purchaseOrderName: currentorder.orderNumber,
+    customer: currentorder.user,
+  });
+};
+
+const orderPaymentViaStripe = async (id, userId) => {
+  const currentorder = await getorderById(id);
+  const transactionId = crypto.randomUUID();
+
+  const orderpayment = await payments.create({
+    amount: currentorder.totalPrice,
+    method: "Card",
+    transactionId,
+  });
+
+  await order.findByIdAndUpdate(id, {
+    payment: orderpayment._id,
+  });
+
+  return payment.payViaStripe({
+    amount: currentorder.totalPrice,
+    orderId: id,
+    orderName: currentorder.orderNumber,
     customer: currentorder.user,
   });
 };
@@ -91,12 +120,12 @@ const confirmOrderPayment = async (id, status) => {
     status: PAYMENT_STATUS_COMPLETED,
   });
 
-  return await currentOrder.findByIdAndUpdate(
+  return await order.findByIdAndUpdate(
     id,
     {
       status: ORDER_STATUS_CONFIRMED,
     },
-    { new: true }
+    { new: true },
   );
 };
 
@@ -157,13 +186,75 @@ const getOrdersOfMerchant = async (merchantId) => {
 
   return orders.map((order) => {
     const filteredItems = order.orderItems.filter(
-      (item) => item.createdBy == merchantId
+      (item) => item.createdBy == merchantId,
     );
     return {
       ...order,
       orderItems: filteredItems,
     };
   });
+};
+
+const getTopSellingProducts = async () => {
+  return await order.aggregate([
+    {
+      $unwind: "$orderItems",
+    },
+    {
+      $group: {
+        _id: "$orderItems.product",
+        totalSold: {
+          $sum: "$orderItems.quantity",
+        },
+      },
+    },
+    {
+      $lookup: {
+        from: "products",
+        localField: "_id",
+        foreignField: "_id",
+        as: "product",
+      },
+    },
+    {
+      $unwind: "$product",
+    },
+    {
+      $project: {
+        _id: 0,
+        name: "$product.name",
+        sold: "$totalSold",
+      },
+    },
+    {
+      $sort: {
+        sold: -1,
+      },
+    },
+    {
+      $limit: 10,
+    },
+  ]);
+};
+
+const getOrderStatusCount = async () => {
+  return await order.aggregate([
+    {
+      $group: {
+        _id: "$status",
+        count: {
+          $sum: 1,
+        },
+      },
+    },
+    {
+      $project: {
+        _id: 0,
+        status: "$_id",
+        count: 1,
+      },
+    },
+  ]);
 };
 
 export default {
@@ -174,6 +265,9 @@ export default {
   updateorder,
   deleteorder,
   orderpayment,
+  orderPaymentViaStripe,
   confirmOrderPayment,
   getOrdersOfMerchant,
+  getTopSellingProducts,
+  getOrderStatusCount,
 };

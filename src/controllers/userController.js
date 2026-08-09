@@ -22,7 +22,22 @@ const getuserById = async (req, res) => {
 const updateuser = async (req, res) => {
   try {
     const id = req.params.id;
-    const data = await userServices.updateuser(id, req.body, req.user);
+    const data = await userServices.updateuser(
+      id,
+      req.body,
+      req.file,
+      req.user,
+    );
+    res.status(201).json(data);
+  } catch (error) {
+    res.status(500).send(error.message);
+  }
+};
+
+const updateuserRoles = async (req, res) => {
+  try {
+    const id = req.params.id;
+    const data = await userServices.updateuserRoles(id, req.body, req.user);
     res.status(201).json(data);
   } catch (error) {
     res.status(500).send(error.message);
@@ -51,6 +66,7 @@ export default {
   getuser,
   getuserById,
   updateuser,
+  updateuserRoles,
   deleteuser,
   createMerchant,
 };

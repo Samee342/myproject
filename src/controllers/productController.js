@@ -4,6 +4,10 @@ const getproducts = async (req, res) => {
   const products = await productServices.getproducts(req.query);
   res.status(200).json(products);
 };
+const getCount = async (req, res) => {
+  const count = await productServices.getCount();
+  res.status(200).json(count);
+};
 const getproductsById = async (req, res) => {
   const id = req.params.id;
   const product = await productServices.getproductsById(id);
@@ -15,7 +19,7 @@ const postproducts = async (req, res) => {
     const data = await productServices.postproducts(
       req.body,
       req.files,
-      req.user._id
+      req.user._id,
     );
     res.json(data);
   } catch (error) {
@@ -32,7 +36,7 @@ const updateproducts = async (req, res) => {
       id,
       req.body,
       req.files,
-      req.user._id
+      req.user._id,
     );
     res.status(201).json(updateddata);
   } catch (error) {
@@ -49,6 +53,7 @@ const deleteproducts = async (req, res) => {
 };
 export default {
   getproducts,
+  getCount,
   getproductsById,
   postproducts,
   updateproducts,

@@ -21,6 +21,7 @@ const login = async (input) => {
     email: user.email,
     phone: user.phone,
     roles: user.roles,
+    profileImageURL: user?.profileImageURL,
   };
 };
 

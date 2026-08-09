@@ -1,5 +1,6 @@
 import axios from "axios";
 import config from "../config/config.js";
+import Stripe from "stripe";
 
 const payviakhalti = async (data) => {
   if (!data) throw { message: "Data is required" };
@@ -11,7 +12,7 @@ const payviakhalti = async (data) => {
   if (!data.purchaseOrderName) throw { message: "purchase name is required" };
 
   const body = {
-    return_url: config.khalti.return_url,
+    return_url: `${config.appUrl}/orders/${data.purchaseOrderId}/payment/khalti`,
     website_url: config.appUrl,
     purchase_order_id: data.purchaseOrderId,
     amount: data.amount, // IMPORTANT!!!
@@ -32,9 +33,25 @@ const payviakhalti = async (data) => {
       headers: {
         Authorization: `Key ${config.khalti.api_key}`,
       },
-    }
+    },
   );
   return response.data;
 };
 
-export default { payviakhalti };
+async function payViaStripe(data) {
+  const stripe = new Stripe(config.stripe.secretKey);
+
+  return await stripe.paymentIntents.create({
+    amount: data.amount * 100,
+    currency: data.currency || "npr",
+    metadata: {
+      customer_email: data.customer.email,
+      customer_name: data.customer.name,
+      customer_phone: data.customer.phone,
+      order_id: data.orderId,
+      order_name: data.orderName,
+    },
+  });
+}
+
+export default { payviakhalti, payViaStripe };
