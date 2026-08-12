@@ -18,7 +18,7 @@ router.get("/user", auth, orderController.getorderbyuser);
 router.get("/dashboard", orderController.topSellingProducts);
 router.get("/status-count", orderController.getOrderStatusCount);
 router.get("/:id", auth, orderController.getorderById);
-router.put("/:id", auth, roleBasedAuth(ADMIN), orderController.updateorder);
+router.put("/:id", auth, orderController.updateorder);
 router.post("/:id/payment", auth, orderController.orderpayment);
 router.post("/:id/payment/stripe", auth, orderController.orderPaymentViaStripe);
 
