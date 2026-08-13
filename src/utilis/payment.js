@@ -15,7 +15,7 @@ const payviakhalti = async (data) => {
     return_url: `${config.appUrl}/orders/${data.purchaseOrderId}/payment/khalti`,
     website_url: config.appUrl,
     purchase_order_id: data.purchaseOrderId,
-    amount: data.amount * 100,
+    amount: data.amount,
 
     purchase_order_name: data.purchaseOrderName,
     customer_info: {
