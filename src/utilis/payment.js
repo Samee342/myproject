@@ -15,7 +15,7 @@ const payviakhalti = async (data) => {
     return_url: `${config.appUrl}/orders/${data.purchaseOrderId}/payment/khalti`,
     website_url: config.appUrl,
     purchase_order_id: data.purchaseOrderId,
-    amount: data.amount, // IMPORTANT!!!
+    amount: data.amount * 100,
 
     purchase_order_name: data.purchaseOrderName,
     customer_info: {
@@ -25,6 +25,7 @@ const payviakhalti = async (data) => {
     },
   };
   //console.log(config);
+  console.log("KHALTI BODY:", body);
 
   const response = await axios.post(
     `${config.khalti.api_url}/epayment/initiate/`,
