@@ -27,16 +27,27 @@ const payviakhalti = async (data) => {
   //console.log(config);
   console.log("KHALTI BODY:", body);
 
-  const response = await axios.post(
-    `${config.khalti.api_url}/epayment/initiate/`,
-    body,
-    {
-      headers: {
-        Authorization: `Key ${config.khalti.api_key}`,
+  try {
+    const response = await axios.post(
+      `${config.khalti.api_url}/epayment/initiate/`,
+      body,
+      {
+        headers: {
+          Authorization: `Key ${config.khalti.api_key}`,
+          "Content-Type": "application/json",
+        },
       },
-    },
-  );
-  return response.data;
+    );
+
+    console.log("KHALTI RESPONSE:", response.data);
+
+    return response.data;
+  } catch (error) {
+    console.log("KHALTI STATUS:", error.response?.status);
+    console.log("KHALTI ERROR:", error.response?.data);
+
+    throw error;
+  }
 };
 
 async function payViaStripe(data) {
